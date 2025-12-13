@@ -2,8 +2,9 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class PriceRule extends Model
 {
@@ -23,8 +24,28 @@ class PriceRule extends Model
         'is_default'    => 'boolean',
         'status'        => 'boolean',
     ];
-    // public function productos(): HasMany
-    // {
-    //     return $this->hasMany(::class, 'regla_precio_id');
-    // }
+    public function productos(): HasMany
+    {
+        return $this->hasMany(Product::class, 'regla_precio_id');
+    }
+    /**
+     * Resuelve la regla de precio para un costo determinado.
+     * obtine la regla correcta según el costo del producto
+     */
+    public static function resolveForCost(float $cost): ?self
+    {
+        return self::where('status', true)
+            ->where(function ($query) use ($cost) {
+                $query
+                    ->where(function ($q) use ($cost) {
+                        $q->whereNotNull('min_cost')
+                            ->whereNotNull('max_cost')
+                            ->where('min_cost', '<=', $cost)
+                            ->where('max_cost', '>=', $cost);
+                    })
+                    ->orWhere('is_default', true);
+            })
+            ->orderByDesc('is_default')
+            ->first();
+    }
 }

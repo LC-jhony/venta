@@ -11,5 +11,5 @@ class ProductCluster extends Cluster
 {
     protected static string|BackedEnum|null $navigationIcon = Heroicon::Squares2x2;
     protected static ?string $title = "Productos";
-    protected static ?string $clusterBreadcrumb = 'Cluster';
+    protected static ?string $clusterBreadcrumb = 'Grupos';
 }

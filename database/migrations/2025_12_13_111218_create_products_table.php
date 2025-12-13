@@ -34,10 +34,6 @@ return new class extends Migration
             $table->string('unit')->default('unidad');
             $table->string('brand')->nullable();
             $table->string('image')->nullable();
-
-            // Control
-            $table->boolean('status')->default(true);
-            $table->boolean('featured')->default(false);
             $table->timestamps();
             $table->softDeletes();
             // Índices

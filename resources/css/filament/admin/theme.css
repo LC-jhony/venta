@@ -3,6 +3,9 @@
 @source '../../../../app/Filament/**/*';
 @source '../../../../resources/views/filament/**/*';
 
+@source '../../../../vendor/tapp/filament-progress-bar-column';
+
+
 .fi-page-sub-navigation-sidebar {
     width: 12rem;
 }
