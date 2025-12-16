@@ -27,6 +27,8 @@ class SaleResource extends Resource
 
     protected static string|UnitEnum|null $navigationGroup = 'Parchuse | sales';
 
+    protected static ?string $modelLabel = 'Venta';
+
     public static function form(Schema $schema): Schema
     {
         return SaleForm::configure($schema);
