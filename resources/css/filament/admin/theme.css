@@ -5,7 +5,11 @@
 
 @source '../../../../vendor/tapp/filament-progress-bar-column';
 
-
-.fi-page-sub-navigation-sidebar {
-    width: 12rem;
+.fi-topbar {
+    @apply !bg-inherit ring-0 shadow-none;
 }
+
+.fi-sidebar-header {
+    @apply !bg-inherit ring-0 shadow-none;
+}
+
